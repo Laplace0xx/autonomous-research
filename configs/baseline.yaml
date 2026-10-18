@@ -1,0 +1,40 @@
+# Baseline experiment: evaluate pre-trained model on African road data
+experiment:
+  name: baseline_yolov8_nigerian_roads
+  description: "Evaluate YOLOv8 pre-trained on COCO vs Nigerian road footage"
+  seed: 42
+
+data:
+  train_manifest: data/manifests/train.csv
+  val_manifest: data/manifests/val.csv
+  test_manifest: data/manifests/test.csv
+  classes:
+    - vehicle
+    - pedestrian
+    - motorcycle
+    - road_sign
+    - lane_marking
+    - pothole
+    - animal
+
+model:
+  name: yolov8n
+  pretrained: true
+  checkpoint: null
+
+training:
+  epochs: 50
+  batch_size: 16
+  image_size: 640
+  learning_rate: 0.001
+  optimizer: SGD
+  weight_decay: 0.0005
+
+evaluation:
+  metrics:
+    - map50
+    - map5095
+    - precision
+    - recall
+  iou_threshold: 0.5
+  compare_against: coco_val
