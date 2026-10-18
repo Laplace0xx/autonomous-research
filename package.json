@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@mlflow/opencode": "^0.4.0"
+  }
+}
