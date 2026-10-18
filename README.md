@@ -42,4 +42,4 @@ docs/            # Research notes and logs
 
 ## Research Notes
 
-See `.notes/NOTES.md` for the problem statement and `docs/` for research direction.
+check `docs/` for research direction.
