@@ -1,0 +1,55 @@
+\documentclass[10.5pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.71in,bottom=0.68in,left=0.84in,right=0.84in]{geometry}
+\usepackage{fontspec}
+\setmainfont{Bitstream Charter}
+\setsansfont{Lato}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{ragged2e}
+\definecolor{ink}{HTML}{000000}
+\definecolor{accent}{HTML}{000000}
+\definecolor{muted}{HTML}{000000}
+\definecolor{rule}{HTML}{B5B5B5}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=black,pdfauthor={},pdftitle={African-Road Object Detection Compute Estimate}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.2pt}
+\setstretch{1.09}
+\setlist[enumerate]{leftmargin=1.37em,itemsep=1.7pt,topsep=3pt,parsep=0pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{10.4}{13}\selectfont}{}{0em}{}[\vspace{-3.2pt}\color{rule}\titlerule]
+\titlespacing*{\section}{0pt}{9pt}{4.8pt}
+\pagestyle{empty}
+\begin{document}
+\raggedbottom
+{\color{accent}\sffamily\bfseries\fontsize{9}{11}\selectfont RESEARCH COMPUTE PLANNING}\hfill{\color{muted}\sffamily\fontsize{8.5}{11}\selectfont INITIAL PILOT / SINGLE GPU}\par
+\vspace{6pt}
+{\color{ink}\sffamily\bfseries\fontsize{19}{21}\selectfont Compute Estimate for African-Road\par Object Detection}\par
+\vspace{5pt}\color{accent}\rule{\linewidth}{1pt}\color{black}
+
+\section*{Research objective}
+Assess whether a lightweight detector trained on general-purpose data transfers to African-road scenes. The first experiment will evaluate a pretrained detector \emph{without} updating it on African-road images. When comparable annotations are available, a matched reference-domain sample will help quantify the performance gap between domains. Fine-tuning on African-road data will be treated as a separate adaptation experiment.
+
+\section*{Proposed pilot}
+Muzata et al.\ (\href{https://doi.org/10.48084/etasr.17251}{DOI: 10.48084/etasr.17251}) report \textbf{3,236 original images} across \textbf{11 detection classes}, with experiments using \textbf{608 $\times$ 608} images and a \textbf{70/15/15} train/validation/test split. These are planning inputs; the experiment will use the team's verified files and splits.
+\begin{enumerate}
+  \item \textbf{Dataset audit.} Confirm image provenance, annotations, class definitions and duplicates. Keep related video frames and augmented copies in the same split.
+  \item \textbf{Baseline configuration.} Start with a compact COCO-pretrained detector, provisionally YOLOv8n. Align overlapping labels across the African-road and reference-domain samples; report unmatched classes separately.
+  \item \textbf{Evaluation.} Measure unadapted performance on a fixed African-road test set and, if comparable data are available, a reference-domain set. Report per-class average precision, mAP and inference throughput.
+  \item \textbf{Adaptation phase.} Budget one or two limited fine-tuning runs of 20 to 50 epochs. Evaluate on the unchanged held-out African-road test set.
+\end{enumerate}
+
+\section*{Compute estimate}
+{\sffamily\bfseries\color{ink} Illustrative pilot allowance: 2 to 10 single-GPU hours.}\par
+This scenario covers baseline inference, limited fine-tuning, validation and a small number of reruns. It does \emph{not} represent the GPU request for the full autonomous-driving study.
+
+Using the source paper's image count, a 70\% training allocation gives approximately \textbf{2,266 images}, or \textbf{142 batches per epoch} at batch size 16. Assuming 0.2 to 1.2 seconds per training step, the proposed fine-tuning scenarios require approximately \textbf{0.16 to 4.73 GPU-hours}. Allowing 1 to 3 additional GPU-allocated hours for evaluation, benchmarking and limited reruns gives a rounded 2 to 10 GPU-hour scenario. Both the training-step times and overhead are unmeasured assumptions, not a measured upper bound.
+
+\href{https://www.runpod.io/gpu-models}{RunPod} lists Community Cloud starting rates of \textbf{\$0.16/hour} for the RTX A5000, \textbf{\$0.22/hour} for the RTX 3090 and \textbf{\$0.34/hour} for the RTX 4090. Compare achievable throughput and memory usage before selecting hardware; the lowest hourly price need not mean the lowest cost per experiment.
+
+\section*{Inputs needed to finalize the request}
+Confirm the available dataset and label map, the reference-domain evaluation sample, baseline checkpoint, experiment count, GPU type and application units. A short benchmark should then replace the assumed step times. A compute-credit request covering additional detectors, repeated seeds, 3D perception or video experiments needs its own run-by-run budget, rather than extrapolation from this pilot.
+
+\end{document}
