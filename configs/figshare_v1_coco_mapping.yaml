@@ -1,0 +1,76 @@
+# Crosswalk for Figshare 31241572 v1 and the Ultralytics COCO vocabulary.
+# Provisional evaluation contract; this file does not change source annotations.
+schema_version: 1
+figshare_doi: 10.6084/m9.figshare.31241572.v1
+coco_vocabulary: https://github.com/ultralytics/ultralytics/blob/v8.3.0/ultralytics/cfg/datasets/coco.yaml
+coco_id_conversion: https://github.com/ultralytics/ultralytics/blob/v8.3.0/ultralytics/data/converter.py
+label_definitions: https://doi.org/10.48084/etasr.17251
+
+# ID namespaces: figshare_id comes from YOLO TXT labels in the archive;
+# yolo_id is a COCO-pretrained model's prediction ID; category_id is from COCO JSON.
+classes:
+  - figshare_id: 0
+    name: '2 wheeled vehicles'
+    status: grouped_candidate
+    coco:
+      - {name: bicycle, yolo_id: 1, category_id: 2}
+      - {name: motorcycle, yolo_id: 3, category_id: 4}
+    note: Pool the two COCO categories on both sides; report separately from the direct-class baseline.
+  - figshare_id: 1
+    name: Car
+    status: direct_candidate
+    coco: [{name: car, yolo_id: 2, category_id: 3}]
+    note: Review whether separately labeled minibuses could count as cars under the COCO policy.
+  - figshare_id: 2
+    name: Person
+    status: direct_candidate
+    coco: [{name: person, yolo_id: 0, category_id: 1}]
+  - figshare_id: 3
+    name: Tricycle
+    status: no_counterpart
+    coco: []
+    note: The paper defines this class as tuk-tuks; do not treat it as bicycle or motorcycle.
+  - figshare_id: 4
+    name: bus
+    status: direct_candidate
+    coco: [{name: bus, yolo_id: 5, category_id: 6}]
+    note: Review minibuses before scoring; do not silently count detections on those boxes as false positives.
+  - figshare_id: 5
+    name: domestic animals
+    status: partial_overlap
+    coco: []
+    note: COCO covers some species, such as horse and cow, but has no domestic-animal category and does not cover goat or donkey.
+  - figshare_id: 6
+    name: minibus
+    status: ambiguous
+    coco: []
+    note: No dedicated COCO category; adjudicate possible overlap with bus or car before scoring those classes.
+  - figshare_id: 7
+    name: potholes
+    status: no_counterpart
+    coco: []
+  - figshare_id: 8
+    name: speed bump
+    status: no_counterpart
+    coco: []
+  - figshare_id: 9
+    name: truck
+    status: direct_candidate
+    coco: [{name: truck, yolo_id: 7, category_id: 8}]
+    note: Check the car/truck boundary for small trucks, especially pickups.
+  - figshare_id: 10
+    name: wild animals
+    status: partial_overlap
+    coco: []
+    note: COCO covers some species, such as elephant, but has no wild-animal category and does not cover kudu.
+
+evaluation:
+  direct_candidate_figshare_ids: [1, 2, 4, 9]
+  grouped_candidate_figshare_ids: [0]
+  score_unmapped_classes: false
+  ready_for_scoring: false
+  gates:
+    - Freeze the evaluation manifest after duplicate and box review.
+    - Review annotation completeness for scored classes and adjudicate category boundary cases before scoring.
+    - Specify and test the evaluator's treatment of ambiguous boxes; do not drop them as ordinary background.
+    - Use the same class definitions and metric settings for both domains, and report per-class AP and the exact class set used for any mean.
