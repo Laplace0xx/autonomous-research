@@ -3,7 +3,9 @@
 The class crosswalks in this file are examples, not Figshare evaluation policy.
 """
 
+import json
 import unittest
+from pathlib import Path
 
 from experiments.figshare_box_matching import match_one_class
 from experiments.figshare_detection_adapter import (
@@ -51,6 +53,36 @@ class PipelineSmokeTests(unittest.TestCase):
         return predictions_from_ultralytics_result(
             result, image_width=self.width, image_height=self.height,
         )
+
+    def test_prediction_fixture_roundtrip(self):
+        """Reproduce one complete conversion/matching case without model weights."""
+        fixture_path = Path(__file__).parent / "fixtures" / "figshare_prediction_example.json"
+        example = json.loads(fixture_path.read_text(encoding="utf-8"))
+        width, height = example["image_width"], example["image_height"]
+        crosswalk = {int(key): value for key, value in example["example_crosswalk"].items()}
+
+        gt = ground_truth_from_yolo_text(
+            example["figshare_yolo_labels"],
+            image_width=width,
+            image_height=height,
+            crosswalk=crosswalk,
+        )
+        boxes = example["ultralytics_boxes"]
+        result = _Result(boxes["cls"], boxes["conf"], boxes["xyxy"], shape=(height, width))
+        predictions = predictions_from_ultralytics_result(
+            result, image_width=width, image_height=height,
+        )
+        matched = match_one_class(
+            predictions, gt,
+            class_id=example["match_class_id"],
+            iou_threshold=example["iou_threshold"],
+        )
+        expected = example["expected"]
+        self.assertEqual([m.prediction_index for m in matched.matches], expected["matched_prediction_indices"])
+        self.assertEqual([m.ground_truth_index for m in matched.matches], expected["matched_ground_truth_indices"])
+        self.assertEqual([m.iou for m in matched.matches], expected["matched_ious"])
+        self.assertEqual(list(matched.unmatched_prediction_indices), expected["unmatched_prediction_indices"])
+        self.assertEqual(list(matched.unmatched_ground_truth_indices), expected["unmatched_ground_truth_indices"])
 
     def test_exact_match_through_both_adapters(self):
         # Synthetic mapping. Not a dataset-approved class policy.
