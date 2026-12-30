@@ -2,6 +2,10 @@
 # Provisional evaluation contract; this file does not change source annotations.
 schema_version: 1
 figshare_doi: 10.6084/m9.figshare.31241572.v1
+figshare_class_index:
+  archive: african-road-obstacles.rar
+  member: dataset/classes.txt
+  id_convention: Zero-based line order; ignore trailing blank lines.
 coco_vocabulary: https://github.com/ultralytics/ultralytics/blob/v8.3.0/ultralytics/cfg/datasets/coco.yaml
 coco_id_conversion: https://github.com/ultralytics/ultralytics/blob/v8.3.0/ultralytics/data/converter.py
 label_definitions: https://doi.org/10.48084/etasr.17251
@@ -44,7 +48,7 @@ classes:
     name: minibus
     status: ambiguous
     coco: []
-    note: No dedicated COCO category; adjudicate possible overlap with bus or car before scoring those classes.
+    note: No dedicated COCO category; review possible overlap with car, bus, or truck.
   - figshare_id: 7
     name: potholes
     status: no_counterpart
@@ -68,6 +72,21 @@ evaluation:
   direct_candidate_figshare_ids: [1, 2, 4, 9]
   grouped_candidate_figshare_ids: [0]
   score_unmapped_classes: false
+  image_class_policy:
+    mode: per_class_manifest
+    require_verified_annotation_completeness: true
+    clearly_out_of_scope: keep_image_for_other_classes
+    # Values are COCO class names, not YOLO IDs or COCO JSON IDs.
+    # Default holds apply unless a reviewed manifest explicitly resolves the ambiguity.
+    unmapped_default_holds:
+      - figshare_id: 6
+        hold_coco_classes: [car, bus, truck]
+    review_boundaries:
+      - figshare_ids: [1, 9]
+        hold_coco_classes_if_unresolved: [car, truck]
+    verified_negative: score
+    missing_or_unverified_annotations: hold_affected_classes
+    held_image_class: exclude_predictions_and_ground_truth_for_that_class_only
   ready_for_scoring: false
   gates:
     - Freeze the evaluation manifest after duplicate and box review.
