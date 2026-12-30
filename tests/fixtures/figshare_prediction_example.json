@@ -1,0 +1,59 @@
+{
+  "note": "Synthetic example only; not a recorded YOLOv8 inference result or benchmark sample.",
+  "image_width": 200,
+  "image_height": 100,
+  "figshare_yolo_labels": "1 0.5 0.5 0.2 0.4\n",
+  "example_crosswalk": {
+    "1": 2
+  },
+  "ultralytics_boxes": {
+    "cls": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "conf": [
+      0.4,
+      0.93,
+      0.62
+    ],
+    "xyxy": [
+      [
+        80.0,
+        30.0,
+        120.0,
+        70.0
+      ],
+      [
+        80.0,
+        30.0,
+        120.0,
+        70.0
+      ],
+      [
+        0.0,
+        0.0,
+        20.0,
+        20.0
+      ]
+    ]
+  },
+  "match_class_id": 2,
+  "iou_threshold": 0.5,
+  "expected": {
+    "matched_prediction_indices": [
+      1
+    ],
+    "matched_ground_truth_indices": [
+      0
+    ],
+    "matched_ious": [
+      1.0
+    ],
+    "unmatched_prediction_indices": [
+      2,
+      0
+    ],
+    "unmatched_ground_truth_indices": []
+  }
+}
