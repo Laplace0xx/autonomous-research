@@ -1,40 +1,23 @@
-# Baseline experiment: evaluate pre-trained model on African road data
 experiment:
-  name: baseline_yolov8_nigerian_roads
-  description: "Evaluate YOLOv8 pre-trained on COCO vs Nigerian road footage"
-  seed: 42
+  name: figshare_v1_frozen_yolov8n
+  description: Evaluate COCO-pretrained YOLOv8n on reviewed Figshare v1 images.
 
 data:
-  train_manifest: data/manifests/train.csv
-  val_manifest: data/manifests/val.csv
-  test_manifest: data/manifests/test.csv
-  classes:
-    - vehicle
-    - pedestrian
-    - motorcycle
-    - road_sign
-    - lane_marking
-    - pothole
-    - animal
+  dataset_root: data/figshare-v1 
+  class_mapping: configs/figshare_v1_coco_mapping.yaml
+  test_manifest: null 
 
 model:
   name: yolov8n
-  pretrained: true
-  checkpoint: null
+  checkpoint: data/checkpoints/yolov8n.pt
 
-training:
-  epochs: 50
-  batch_size: 16
+inference:
   image_size: 640
-  learning_rate: 0.001
-  optimizer: SGD
-  weight_decay: 0.0005
+  confidence_threshold: 0.001
+  nms_iou_threshold: 0.70
+  max_detections: 300
 
 evaluation:
-  metrics:
-    - map50
-    - map5095
-    - precision
-    - recall
-  iou_threshold: 0.5
-  compare_against: coco_val
+  ready_for_scoring: false
+  engine: coco_eval
+  metrics: [ap50, ap50_95]

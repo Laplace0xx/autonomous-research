@@ -1,0 +1,49 @@
+{
+  "name": "figshare-v1-coco-overlap-audit",
+  "title": "Figshare v1 COCO overlap audit",
+  "version": "1.0.0",
+  "sources": [
+    {"title": "Figshare v1 release", "path": "https://doi.org/10.6084/m9.figshare.31241572.v1"},
+    {"title": "COCO train2017 images", "path": "https://s3.amazonaws.com/images.cocodataset.org/zips/train2017.zip"},
+    {"title": "Ultralytics COCO 2017 split lists", "path": "https://github.com/ultralytics/assets/releases/download/v0.0.0/coco2017labels.zip"}
+  ],
+  "resources": [
+    {
+      "name": "images",
+      "path": "images.csv",
+      "schema": {
+        "primaryKey": "image_id",
+        "fields": [
+          {"name": "image_id", "type": "string", "constraints": {"required": true}},
+          {"name": "audit_decision", "type": "string", "constraints": {"required": true, "enum": ["hold", "exclude"]}},
+          {"name": "decision_reason", "type": "string", "constraints": {"required": true, "enum": ["verified_coco_copy", "likely_coco_overlap", "internal_duplicate", "pending_annotation_review"]}},
+          {"name": "prior_audit_flags", "type": "string"},
+          {"name": "duplicate_group", "type": "string"},
+          {"name": "person", "type": "string", "constraints": {"required": true, "enum": ["unreviewed"]}},
+          {"name": "car", "type": "string", "constraints": {"required": true, "enum": ["unreviewed"]}},
+          {"name": "bus", "type": "string", "constraints": {"required": true, "enum": ["unreviewed"]}},
+          {"name": "truck", "type": "string", "constraints": {"required": true, "enum": ["unreviewed"]}}
+        ]
+      }
+    },
+    {
+      "name": "coco_matches",
+      "path": "coco_matches.csv",
+      "schema": {
+        "primaryKey": ["image_id", "coco_id"],
+        "foreignKeys": [{"fields": "image_id", "reference": {"resource": "images", "fields": "image_id"}}],
+        "fields": [
+          {"name": "image_id", "type": "string", "constraints": {"required": true}},
+          {"name": "coco_id", "type": "string", "constraints": {"required": true, "pattern": "^[0-9]{12}$"}},
+          {"name": "reference_split", "type": "string", "constraints": {"required": true, "enum": ["train2017"]}},
+          {"name": "discovery_method", "type": "string", "constraints": {"required": true, "enum": ["filename", "image_similarity"]}},
+          {"name": "visual_verdict", "type": "string", "constraints": {"required": true, "enum": ["not_reviewed", "likely_same_photo", "same_source_photo"]}},
+          {"name": "review_note", "type": "string"},
+          {"name": "screening_metric", "type": "string", "constraints": {"required": true, "enum": ["rgb_mae_256_bilinear", "centered_rgb_cosine_16_full"]}},
+          {"name": "screening_score", "type": "number", "constraints": {"required": true}},
+          {"name": "coco_image_url", "type": "string", "constraints": {"required": true}}
+        ]
+      }
+    }
+  ]
+}
