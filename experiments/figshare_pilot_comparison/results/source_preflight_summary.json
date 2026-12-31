@@ -1,0 +1,14 @@
+{
+  "status": "source_validated",
+  "pilot_image_count": 48,
+  "provisional_evaluation_images": 44,
+  "held_for_box_review": 4,
+  "source_pilot_zip_sha256": "4be41e52c8166c4e57c854978a1d99feac4947511588783cebce02b89671f2d8",
+  "scored_ground_truth_boxes_by_class": {
+    "0": 5,
+    "1": 13,
+    "2": 13,
+    "4": 2,
+    "9": 11
+  }
+}

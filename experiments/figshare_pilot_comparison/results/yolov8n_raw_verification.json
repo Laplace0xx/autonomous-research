@@ -1,0 +1,24 @@
+{
+  "status": "raw_prediction_metrics_verified",
+  "raw_predictions_sha256": "3376c506cf5dfe382c76904f6eab78cdebf558a276f5e29874bfa1362812c31b",
+  "image_count": 44,
+  "mapped_prediction_count": 1823,
+  "ground_truth_box_count": 44,
+  "ground_truth_counts": {
+    "0": 5,
+    "1": 13,
+    "2": 13,
+    "4": 2,
+    "9": 11
+  },
+  "ground_truth_verified_against_original_pilot_labels": true,
+  "source_pilot_zip_sha256": "4be41e52c8166c4e57c854978a1d99feac4947511588783cebce02b89671f2d8",
+  "eligible_image_ids_sha256": "f8b2c2f192802598ae460b2419ab08ff6c920c83586836eb4cfffb308d3df083",
+  "scored_iou_thresholds": [
+    0.5,
+    0.75
+  ],
+  "metric_scope": "Pilot-only greedy class-aware 101-point interpolated AP; not COCOeval",
+  "verification": "Independent scoring from the saved 44-image mapped detections; matches all class AP, macro AP and TP/FP/FN values in the YOLOv8n report.",
+  "limits": "Raw predictions and original photographs are intentionally absent. This does not independently reproduce model inference, authenticate model weights, establish annotation completeness, or freeze evaluation policy."
+}
