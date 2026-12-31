@@ -1,0 +1,12 @@
+{
+  "status": "exploratory_comparison_completed",
+  "source_pilot_verified": true,
+  "yolo11n_reference_recomputed_from_saved_predictions": true,
+  "yolov8n_inference_report_received": true,
+  "yolov8n_aggregate_arithmetic_verified": true,
+  "yolov8n_per_image_predictions_independently_rescored": true,
+  "scoring_policy_frozen": false,
+  "note": "The YOLOv8n saved detections were independently rescored against the aggregate report. All 44 ground-truth records match the original pilot labels. Raw detections and source images remain private. Final benchmark scoring and checkpoint authentication are not established.",
+  "yolov8n_ground_truth_verified_against_source_labels": true,
+  "raw_validation_record": "results/yolov8n_raw_verification.json"
+}

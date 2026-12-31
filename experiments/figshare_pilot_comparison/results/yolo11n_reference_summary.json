@@ -1,0 +1,137 @@
+{
+  "status": "completed",
+  "model": "yolo11n.pt",
+  "model_training": "COCO pretrained",
+  "ultralytics_version": "8.4.268",
+  "checkpoint_sha256": null,
+  "image_count": 44,
+  "source_pilot_zip_sha256": "4be41e52c8166c4e57c854978a1d99feac4947511588783cebce02b89671f2d8",
+  "eligible_image_ids_sha256": "f8b2c2f192802598ae460b2419ab08ff6c920c83586836eb4cfffb308d3df083",
+  "figshare_classes": {
+    "0": "2 wheeled vehicles",
+    "1": "Car",
+    "2": "Person",
+    "4": "bus",
+    "9": "truck"
+  },
+  "direct_four_figshare_ids": [
+    1,
+    2,
+    4,
+    9
+  ],
+  "grouped_supplement_figshare_ids": [
+    0
+  ],
+  "ground_truth_count_by_class": {
+    "0": 5,
+    "1": 13,
+    "2": 13,
+    "4": 2,
+    "9": 11
+  },
+  "inference_settings": {
+    "imgsz": 640,
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "device": "cpu"
+  },
+  "point_metric_confidence": 0.25,
+  "ap_definition": "Class-aware greedy 1:1 matching with 101 recall-point interpolation; not COCOeval AP50-95",
+  "evaluation_status": "Exploratory pilot; annotations and ignore policy not frozen for held-out scoring",
+  "metrics": {
+    "0.50": {
+      "per_class_ap_101": {
+        "0": 1.0,
+        "1": 0.6799699420742991,
+        "2": 0.7565388891830359,
+        "4": 0.7029702970297029,
+        "9": 0.647943640517898
+      },
+      "direct_four_macro_ap_101": 0.696855692201234,
+      "grouped_two_wheeled_ap_101": 1.0,
+      "exploratory_five_macro_ap_101": 0.7574845537609872,
+      "confidence_0_25": {
+        "per_class": {
+          "0": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0
+          },
+          "1": {
+            "tp": 9,
+            "fp": 7,
+            "fn": 4
+          },
+          "2": {
+            "tp": 12,
+            "fp": 13,
+            "fn": 1
+          },
+          "4": {
+            "tp": 2,
+            "fp": 4,
+            "fn": 0
+          },
+          "9": {
+            "tp": 9,
+            "fp": 12,
+            "fn": 2
+          }
+        },
+        "micro": {
+          "tp": 37,
+          "fp": 36,
+          "fn": 7
+        }
+      }
+    },
+    "0.75": {
+      "per_class_ap_101": {
+        "0": 0.8184818481848185,
+        "1": 0.5243489934844627,
+        "2": 0.7565388891830359,
+        "4": 0.7029702970297029,
+        "9": 0.5816831683168316
+      },
+      "direct_four_macro_ap_101": 0.6413853370035083,
+      "grouped_two_wheeled_ap_101": 0.8184818481848185,
+      "exploratory_five_macro_ap_101": 0.6768046392397704,
+      "confidence_0_25": {
+        "per_class": {
+          "0": {
+            "tp": 4,
+            "fp": 1,
+            "fn": 1
+          },
+          "1": {
+            "tp": 8,
+            "fp": 8,
+            "fn": 5
+          },
+          "2": {
+            "tp": 12,
+            "fp": 13,
+            "fn": 1
+          },
+          "4": {
+            "tp": 2,
+            "fp": 4,
+            "fn": 0
+          },
+          "9": {
+            "tp": 8,
+            "fp": 13,
+            "fn": 3
+          }
+        },
+        "micro": {
+          "tp": 34,
+          "fp": 39,
+          "fn": 10
+        }
+      }
+    }
+  }
+}

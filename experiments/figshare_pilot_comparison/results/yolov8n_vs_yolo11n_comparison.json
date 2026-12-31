@@ -1,0 +1,102 @@
+{
+  "status": "exploratory_pilot_comparison",
+  "image_count": 44,
+  "models": [
+    "yolo11n.pt",
+    "yolov8n.pt"
+  ],
+  "same_frozen_image_ids": true,
+  "source_pilot_zip_sha256": "4be41e52c8166c4e57c854978a1d99feac4947511588783cebce02b89671f2d8",
+  "eligible_image_ids_sha256": "f8b2c2f192802598ae460b2419ab08ff6c920c83586836eb4cfffb308d3df083",
+  "not_a_held_out_benchmark": true,
+  "metrics": {
+    "0.50": {
+      "direct_four_macro_ap_101": {
+        "yolo11n": 0.696855692201234,
+        "yolov8n": 0.6847895126443428,
+        "yolov8n_minus_yolo11n": -0.012066179556891155
+      },
+      "grouped_two_wheeled_ap_101": {
+        "yolo11n": 1.0,
+        "yolov8n": 0.9434229137199435,
+        "yolov8n_minus_yolo11n": -0.05657708628005653
+      },
+      "exploratory_five_macro_ap_101": {
+        "yolo11n": 0.7574845537609872,
+        "yolov8n": 0.736516192859463,
+        "yolov8n_minus_yolo11n": -0.020968360901524208
+      },
+      "per_class_ap_101": {
+        "0": {
+          "yolo11n": 1.0,
+          "yolov8n": 0.9434229137199435,
+          "yolov8n_minus_yolo11n": -0.05657708628005653
+        },
+        "1": {
+          "yolo11n": 0.6799699420742991,
+          "yolov8n": 0.5475960034122224,
+          "yolov8n_minus_yolo11n": -0.1323739386620767
+        },
+        "2": {
+          "yolo11n": 0.7565388891830359,
+          "yolov8n": 0.7516294072846198,
+          "yolov8n_minus_yolo11n": -0.004909481898416113
+        },
+        "4": {
+          "yolo11n": 0.7029702970297029,
+          "yolov8n": 0.834983498349835,
+          "yolov8n_minus_yolo11n": 0.13201320132013206
+        },
+        "9": {
+          "yolo11n": 0.647943640517898,
+          "yolov8n": 0.6049491415306943,
+          "yolov8n_minus_yolo11n": -0.042994498987203644
+        }
+      }
+    },
+    "0.75": {
+      "direct_four_macro_ap_101": {
+        "yolo11n": 0.6413853370035083,
+        "yolov8n": 0.6093348112730335,
+        "yolov8n_minus_yolo11n": -0.032050525730474844
+      },
+      "grouped_two_wheeled_ap_101": {
+        "yolo11n": 0.8184818481848185,
+        "yolov8n": 0.891989198919892,
+        "yolov8n_minus_yolo11n": 0.07350735073507353
+      },
+      "exploratory_five_macro_ap_101": {
+        "yolo11n": 0.6768046392397704,
+        "yolov8n": 0.6658656888024053,
+        "yolov8n_minus_yolo11n": -0.010938950437365147
+      },
+      "per_class_ap_101": {
+        "0": {
+          "yolo11n": 0.8184818481848185,
+          "yolov8n": 0.891989198919892,
+          "yolov8n_minus_yolo11n": 0.07350735073507353
+        },
+        "1": {
+          "yolo11n": 0.5243489934844627,
+          "yolov8n": 0.44728847884788475,
+          "yolov8n_minus_yolo11n": -0.07706051463657798
+        },
+        "2": {
+          "yolo11n": 0.7565388891830359,
+          "yolov8n": 0.6004426324985439,
+          "yolov8n_minus_yolo11n": -0.156096256684492
+        },
+        "4": {
+          "yolo11n": 0.7029702970297029,
+          "yolov8n": 0.834983498349835,
+          "yolov8n_minus_yolo11n": 0.13201320132013206
+        },
+        "9": {
+          "yolo11n": 0.5816831683168316,
+          "yolov8n": 0.5546246353958704,
+          "yolov8n_minus_yolo11n": -0.027058532920961276
+        }
+      }
+    }
+  }
+}
