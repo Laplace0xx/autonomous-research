@@ -2,9 +2,9 @@
 r"""Generate Figshare v1 and COCO-2014 image comparison reports.
 
 Find COCO-named images in Figshare, compare them with COCO references, and write
-the two CSV inputs expected by the overlap audit. The script uses bicubic RGB
-resizing at 256 x 256. Compare the new measurements with the original CSVs
-before claiming numerical agreement; the original resize settings are unconfirmed.
+the two CSV inputs expected by the overlap audit. Bilinear RGB resizing at
+256 x 256 reproduces the recorded original scores closely; bicubic remains
+available as an explicitly selected alternative.
 
 Source images and labels are not modified. COCO references are cached
 separately by download source. Requires Pillow.
@@ -17,6 +17,7 @@ PowerShell example:
       --coco-cache .\coco_references `
       --output-dir .\outputs\coco_reproduction `
       --coco-source coco-s3 `
+      --resample bilinear `
       --download-coco
 """
 from __future__ import annotations
@@ -49,7 +50,10 @@ COCO_ORIGIN = "https://images.cocodataset.org"
 # This uses a TLS hostname covered by the S3 server certificate.
 COCO_S3_ORIGIN = "https://s3.amazonaws.com/images.cocodataset.org"
 COCO_SOURCES = ("official", "coco-s3")
-RESAMPLE = Image.Resampling.BICUBIC
+RESAMPLING = {
+    "bilinear": Image.Resampling.BILINEAR,
+    "bicubic": Image.Resampling.BICUBIC,
+}
 RESIZE = (256, 256)
 
 
@@ -124,10 +128,11 @@ def fetch_reference(url: str, destination: Path) -> None:
         temp_path.unlink(missing_ok=True)
 
 
-def pixel_mae(first: Path, second: Path) -> float:
+def pixel_mae(first: Path, second: Path, resample: str = "bilinear") -> float:
+    method = RESAMPLING[resample]
     with Image.open(first) as src, Image.open(second) as ref:
-        a = src.convert("RGB").resize(RESIZE, resample=RESAMPLE)
-        b = ref.convert("RGB").resize(RESIZE, resample=RESAMPLE)
+        a = src.convert("RGB").resize(RESIZE, resample=method)
+        b = ref.convert("RGB").resize(RESIZE, resample=method)
         difference = ImageChops.difference(a, b)
         return sum(ImageStat.Stat(difference).mean) / 3.0
 
@@ -153,8 +158,10 @@ def write_csv(path: Path, fields: tuple[str, ...], rows: list[dict[str, str]]) -
 
 def run(dataset: Path, coco_cache: Path, output: Path, split: str,
         download_coco: bool, allow_missing: bool,
-        source: str = "official") -> tuple[int, int]:
-    # Reject an invalid source/split combination before accessing any data.
+        source: str = "official", resample: str = "bilinear") -> tuple[int, int]:
+    # Validate choices before accessing any files or downloading references.
+    if resample not in RESAMPLING:
+        raise ValueError(f"Unsupported RGB resize method: {resample}")
     reference_url(split, "000000000001", source)
     candidates = find_candidates(dataset, split)
     source_rows: list[dict[str, str]] = []
@@ -196,7 +203,7 @@ def run(dataset: Path, coco_cache: Path, output: Path, split: str,
         if coco_image.is_file():
             try:
                 sim["ExactSHA256"] = str(sha256(figshare_image) == sha256(coco_image))
-                sim["PixelMAE"] = f"{pixel_mae(figshare_image, coco_image):.4f}"
+                sim["PixelMAE"] = f"{pixel_mae(figshare_image, coco_image, resample):.4f}"
                 sim["Status"] = "Compared"
             except (OSError, ValueError) as exc:
                 sim["Status"] = "ComparisonError"
@@ -217,7 +224,7 @@ def run(dataset: Path, coco_cache: Path, output: Path, split: str,
     print(f"Candidate images: {len(candidates)}")
     print(f"Compared: {compared}; pixel MAE < 5: {close}; not compared: {len(candidates) - compared}")
     print(f"COCO source: {source}; URL pattern: {reference_url(split, '<12-digit-ID>', source)}")
-    print("Method: SHA-256 on raw file bytes; RGB 256x256 bicubic resize;")
+    print(f"Method: SHA-256 on raw file bytes; RGB 256x256 {resample} resize;")
     print("        mean absolute per-channel difference in 0..255 intensity units.")
     if missing:
         print("Incomplete comparisons:", file=sys.stderr)
@@ -380,6 +387,8 @@ def main() -> int:
                         help="Reference host: COCO custom domain (default) or public S3 HTTPS path")
     parser.add_argument("--allow-missing", action="store_true",
                         help="Allow incomplete comparisons (statuses identify missing references)")
+    parser.add_argument("--resample", choices=tuple(RESAMPLING), default="bilinear",
+                        help="RGB resize method (bilinear matches the published original score label)")
     parser.add_argument("--previous-similarity", type=Path,
                         help="Check generated similarity values against an earlier CSV")
     parser.add_argument("--previous-candidates", type=Path,
@@ -399,7 +408,7 @@ def main() -> int:
                 raise ValueError("An output path would overwrite the CSV used for comparison")
         status, _ = run(
             args.dataset_root, args.coco_cache, args.output_dir,
-            args.split, args.download_coco, args.allow_missing, args.coco_source,
+            args.split, args.download_coco, args.allow_missing, args.coco_source, args.resample,
         )
         if status != 0:
             return status

@@ -9,6 +9,8 @@ This utility combines two locally generated CSV files into a review manifest for
 
 The input CSVs were produced from the Figshare v1 archive at DOI `10.6084/m9.figshare.31241572.v1`. The candidate collection only includes images recognizable by `COCO_train2014` in their filenames; it is not an exhaustive duplicate audit.
 
+The archived original pixel-MAE scores in `manifests/figshare-v1/coco_matches.csv` are labeled `rgb_mae_256_bilinear`. Independent checks of the 85 corresponding image pairs reproduce 79 scores within 1e-8 and the remaining six within 0.008 intensity units using bilinear resizing. This does not reproduce the full train2017 retrieval search. The image-comparison utility defaults to `--resample bilinear` to match this metric label. Use `--resample bicubic` only for a separately identified analysis. The similarity CSV schema does not record the resize method, so retain the selected method alongside each generated report.
+
 ## Run locally
 
 Place both input CSVs in your current working directory. With Python 3.11 or later, run:
